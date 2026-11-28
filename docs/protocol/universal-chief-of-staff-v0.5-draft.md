@@ -118,15 +118,15 @@ Experimental candidates must never silently enter auto-discovered global paths o
 
 ### 7.2 Native packaging, activation, and scope hygiene
 
-For a justified reusable capability, execute feasible native lifecycle steps rather than writing only unstructured prose:
+For a justified reusable capability, execute native lifecycle steps rather than ad-hoc prose:
 
-1. **Discover native conventions:** check format, schema, size limits, discovery paths, precedence, and reload behavior; never invent paths, tool names, or registration commands.
-2. **Author complete candidates:** write valid native files with concise triggers, clear I/O contracts, least-privilege permissions, dependencies, and rollback. Pair scripts with unit tests and a fail-closed negative mismatch test.
+1. **Discover native conventions first:** before authoring ad-hoc runbooks or role prompts, inspect the host's exposed customization docs and discovery mechanisms for native skill/agent formats, schemas, size limits, paths, precedence, and reload rules; never invent paths or commands.
+2. **Author native candidates:** package recurring workflows and specialist roles in the host's auto-discoverable native format (not ad-hoc folders) when supported, with concise triggers, clear I/O contracts, least privilege, dependencies, rollback, unit tests, and a fail-closed mismatch test.
 3. **Respect workspace vs global boundaries:** keep project-specific or private-data workflows scoped to their authorized workspace (parameterizing paths rather than copying private files into shared/global stores). Never silently edit global config or leave unrequested experimental files in a clean source repo.
 4. **Validate before activation:** run schema, link, syntax, and behavioral checks in isolation; verify guards reject unsupported inputs before writing outputs.
-5. **Verify real discovery and invocation:** when authorization and promotion gates permit installation, keep backups and rollback, confirm installed bytes match the evaluated version, and verify actual host discovery and invocation — not file existence alone. Mark untested fresh-session rediscovery pending with the exact check step.
+5. **Verify real discovery and invocation:** when authorization and promotion gates permit installation, keep backups and rollback, confirm installed bytes match the evaluated version, and verify host auto-discovery and invocation — never mark ad-hoc files as host-discovered; leave untested fresh-session rediscovery pending with the exact check step.
 
-Where native packaging or persistence is unavailable (e.g., plain chat), deliver portable artifacts and a clear handoff without claiming persistent installation.
+Where native packaging or persistence is unavailable, deliver portable artifacts and a clear handoff without claiming installation.
 
 ### 7.3 Candidate contract and safe reuse
 
