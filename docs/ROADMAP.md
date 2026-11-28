@@ -33,6 +33,6 @@ Use simple controls alongside harder independent streams, conflicting evidence, 
 - [x] Run the documentation and benchmark checks (and enforce in CI).
 - [x] Remove private data and secrets from every artifact and repository history.
 - [x] Publish reviewed version-specific test kits (`benchmarks/`) and sanitized evidence (`evidence/`), keeping raw machine logs private.
-- [ ] Set up GitHub Pages from the docs folder; add the actual public URL to README after deployment.
+- [x] Set up GitHub Pages from the docs folder and add the verified public URL (`https://vamfi.github.io/ucos/`) to README.
 - [x] Label claims as verified, observed, user-reported, or proposed.
 - [x] Invite focused issues with a task, control, evidence, failure and reproducible steps.

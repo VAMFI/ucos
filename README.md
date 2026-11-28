@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://vamfi.github.io/ucos/">Interactive field guide</a> ·
   <a href="docs/GETTING_STARTED.md">Get started</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="docs/EVALUATION.md">Research &amp; results</a> ·
@@ -80,7 +81,7 @@ See [research methods, measured data and limitations](docs/EVALUATION.md). The o
 | Maintainers | [Safety, authority and disclosure](SECURITY.md), [Contribution guide](CONTRIBUTING.md) |
 | Collaborators | [Roadmap and open questions](docs/ROADMAP.md) |
 
-**Interactive field guide:** open `docs/index.html` from the repository, or browse the GitHub Pages site once deployed. It includes a host-specific installation prompt, an illustrative routing sandbox, a versioned evidence explorer and a promotion-gate walkthrough. These interactive examples are educational, not live agent operations. [Publishing instructions](PUBLISHING.md).
+**Interactive field guide:** browse the live static site at [https://vamfi.github.io/ucos/](https://vamfi.github.io/ucos/) (or open `docs/index.html` locally). It includes a host-specific installation prompt, an illustrative routing sandbox, a versioned evidence explorer and a promotion-gate walkthrough. These interactive examples are educational, not live agent operations. [Publishing instructions](PUBLISHING.md).
 
 ## Status & governance
 
