@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local experiment outputs & archives (never commit raw runs)
+ucos-lab/
+ucos-lab-telemetry/
+ucos-v*-smoke/
+ucos-live-*/
+*.zip
+*.partial

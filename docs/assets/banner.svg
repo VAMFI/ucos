@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+  <title id="t">UCoS — Universal Chief of Staff</title><desc id="d">From intent to verified outcomes. Research preview version 0.4.</desc>
+  <rect width="1200" height="300" rx="24" fill="#142c2a"/>
+  <path d="M880 0v300m65-300v300m65-300v300m65-300v300m65-300v300M840 50h360M840 115h360M840 180h360M840 245h360" stroke="#31514c" stroke-width="1"/>
+  <g transform="translate(68 63)"><rect width="44" height="44" rx="13" fill="#e2a06b"/><path d="M12 12v17q0 4 4 4h4v-9h4v9h4q4 0 4-4V12" fill="none" stroke="#142c2a" stroke-width="3.5" stroke-linecap="round"/></g>
+  <text x="126" y="92" font-family="system-ui,sans-serif" fill="#f0e8db" font-size="19" font-weight="600" letter-spacing="2">UNIVERSAL CHIEF OF STAFF</text>
+  <text x="68" y="170" font-family="system-ui,sans-serif" fill="#fff8ed" font-size="58" font-weight="700" letter-spacing="-2">From intent to</text>
+  <text x="68" y="232" font-family="system-ui,sans-serif" fill="#b4e0c9" font-size="58" font-weight="700" letter-spacing="-2">verified outcomes.</text>
+  <g transform="translate(880 64)" fill="none" stroke="#b4e0c9" stroke-width="2.5"><path d="M32 88h68m44 0h55M122 66V28m0 83v52M122 163c-70 0-90-15-90-54" stroke-dasharray="6 7"/><circle cx="32" cy="88" r="22" fill="#254842"/><circle cx="122" cy="88" r="24" fill="#e2a06b" stroke="#e2a06b"/><circle cx="199" cy="88" r="20" fill="#254842"/><circle cx="122" cy="28" r="17" fill="#254842"/><circle cx="122" cy="163" r="17" fill="#254842"/><path d="m113 88 6 6 12-14" stroke="#142c2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="1078" y="264" text-anchor="end" font-size="14" font-family="system-ui,sans-serif" fill="#b4e0c9" letter-spacing="2">RESEARCH / V0.4</text>
+</svg>

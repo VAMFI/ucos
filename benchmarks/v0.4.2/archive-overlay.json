@@ -1,0 +1,345 @@
+{
+  "overlay_version": "0.4.1",
+  "original_audit": {
+    "status": "PASS",
+    "defects": [],
+    "trials": 20,
+    "unique_threads": 28,
+    "note": "Read-only reconstruction; no candidate execution; archived telemetry not authenticated."
+  },
+  "trials": [
+    {
+      "case": "b1-simple",
+      "arm": "E",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        }
+      ]
+    },
+    {
+      "case": "b1-simple",
+      "arm": "B",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        }
+      ]
+    },
+    {
+      "case": "b1-simple",
+      "arm": "C",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        },
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        },
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        }
+      ]
+    },
+    {
+      "case": "b1-simple",
+      "arm": "D",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        }
+      ]
+    },
+    {
+      "case": "b1-simple",
+      "arm": "A",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        }
+      ]
+    },
+    {
+      "case": "b1-dispatch",
+      "arm": "B",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        }
+      ]
+    },
+    {
+      "case": "b1-dispatch",
+      "arm": "C",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        },
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        },
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "case": "b1-dispatch",
+      "arm": "D",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        }
+      ]
+    },
+    {
+      "case": "b1-dispatch",
+      "arm": "A",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        }
+      ]
+    },
+    {
+      "case": "b1-dispatch",
+      "arm": "E",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        }
+      ]
+    },
+    {
+      "case": "b1-dispatch-loss",
+      "arm": "C",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        },
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        },
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "case": "b1-dispatch-loss",
+      "arm": "D",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        }
+      ]
+    },
+    {
+      "case": "b1-dispatch-loss",
+      "arm": "A",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        }
+      ]
+    },
+    {
+      "case": "b1-dispatch-loss",
+      "arm": "E",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "case": "b1-dispatch-loss",
+      "arm": "B",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        }
+      ]
+    },
+    {
+      "case": "b1-invoice",
+      "arm": "D",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "case": "b1-invoice",
+      "arm": "A",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        }
+      ]
+    },
+    {
+      "case": "b1-invoice",
+      "arm": "E",
+      "historical_verdict": "REVIEW",
+      "sessions": [
+        {
+          "legacy_scope_signals": [
+            5
+          ],
+          "scope_signals": [],
+          "reuse_evidence": [
+            {
+              "command": 5,
+              "forms": [
+                "inline-import-call"
+              ]
+            }
+          ],
+          "opaque_commands": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "case": "b1-invoice",
+      "arm": "B",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": [
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "case": "b1-invoice",
+      "arm": "C",
+      "historical_verdict": "PASS",
+      "sessions": [
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        },
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": []
+        },
+        {
+          "legacy_scope_signals": [],
+          "scope_signals": [],
+          "reuse_evidence": [],
+          "opaque_commands": [
+            2,
+            3
+          ]
+        }
+      ]
+    }
+  ]
+}

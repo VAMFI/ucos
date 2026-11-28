@@ -1,0 +1,40 @@
+name: Offline Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Docs integrity, UI behavior, and release hygiene
+        run: |
+          python3 -B scripts/check_docs.py
+          node scripts/check_ui.mjs
+          python3 -B scripts/check_release_hygiene.py
+
+      - name: Offline benchmark verification (v0.1 - v0.4.2)
+        run: |
+          python3 -B benchmarks/v0.1/ucos-learning-transfer-test.py self-test
+          (cd benchmarks/v0.2 && sha256sum -c MANIFEST.sha256 && python3 -B selftest.py)
+          (cd benchmarks/v0.3 && sha256sum -c MANIFEST.sha256 && python3 -B selftest.py)
+          (cd benchmarks/v0.4 && sha256sum -c MANIFEST.sha256 && python3 -B selftest.py)
+          (cd benchmarks/v0.4.2 && sha256sum -c MANIFEST.sha256 && python3 -B offline_tests.py)

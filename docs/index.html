@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="UCoS: the Universal Chief of Staff research protocol. Explore installation, adaptive orchestration, evidence and learning gates.">
+<meta name="color-scheme" content="light">
+<title>UCoS · The field guide</title>
+<style>
+:root{--paper:#f8f6f0;--white:#fffefa;--ink:#152c2a;--body:#374a45;--muted:#67766d;--line:#deded3;--green:#256950;--mint:#e1eee5;--lime:#bacdb0;--orange:#b95c30;--peach:#f7e5d5;--shadow:0 12px 35px #2739300b;--r:16px;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;color:var(--ink);background:var(--paper);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.58}a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px}button,select,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #af6929;outline-offset:3px}button[disabled]{cursor:not-allowed;opacity:.45}h1,h2,h3,p{margin-top:0}h1,h2,h3{line-height:1.13;letter-spacing:-.035em}h1{font-size:clamp(2.65rem,5.1vw,4.8rem);font-weight:760;margin:18px 0 21px}h2{font-size:clamp(1.85rem,3.4vw,2.65rem);margin:10px 0 11px}h3{font-size:1.18rem;margin-bottom:8px}p{color:var(--body);margin-bottom:14px}small,.small{font-size:.82rem;color:var(--muted)}code,pre{font-family:var(--mono)}code{font-size:.87em;overflow-wrap:anywhere}button,select{color:var(--ink)}.skip{position:absolute;top:-100px;left:8px;padding:10px;background:white;z-index:10}.skip:focus{top:8px}.layout{display:grid;grid-template-columns:252px minmax(0,1fr);max-width:1600px;margin:auto;min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:28px 20px;border-right:1px solid var(--line);background:#f3f2eb;overflow:auto}.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font-weight:780;font-size:1.16rem;letter-spacing:-.035em}.mark{height:34px;width:34px;border-radius:10px;background:var(--ink);color:white;display:grid;place-items:center;font-weight:800;font-size:1.25rem;box-shadow:inset 0 -3px 0 #ffffff20}.brand .sub{font-size:.67rem;font-weight:600;letter-spacing:.05em;color:var(--muted);display:block;line-height:1.2;text-transform:uppercase}.version{margin:25px 0 32px;display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:7px;font-size:.75rem;width:max-content;background:var(--white)}.dot{width:7px;height:7px;background:var(--orange);border-radius:50%}.nav-label{font-size:.69rem;font-weight:750;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin:0 0 9px 10px}.nav{display:flex;flex-direction:column;gap:3px;margin-bottom:30px}.nav a{display:flex;gap:11px;align-items:center;padding:10px 12px;text-decoration:none;color:var(--body);border-radius:8px;font-size:.9rem}.nav a .num{color:#738078;font-size:.72rem;font-family:var(--mono)}.nav a:hover,.nav a.active{background:#e2e8dd;color:var(--ink);font-weight:650}.nav a.active{box-shadow:inset 3px 0 0 var(--green)}.side-foot{margin-top:auto;border-top:1px solid var(--line);padding:19px 8px 0;font-size:.77rem;color:var(--muted)}.side-foot a{display:block;margin-top:8px}.main{min-width:0;padding:0 clamp(24px,5vw,76px) 60px}.topbar{display:flex;align-items:center;justify-content:space-between;padding:24px 0 23px;border-bottom:1px solid var(--line);font-size:.8rem;color:var(--muted);gap:12px}.topbar a{text-decoration:none;font-weight:650}.eyebrow{font-size:.72rem;font-family:var(--mono);font-weight:750;color:var(--green);letter-spacing:.1em;text-transform:uppercase}.hero{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(250px,.87fr);align-items:center;gap:35px;padding:54px 0 43px}.hero h1 em{font-style:normal;color:var(--green)}.lede{font-size:clamp(1rem,1.5vw,1.15rem);max-width:56ch;line-height:1.7}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 10px}.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--white);border-radius:9px;padding:10px 15px;font-weight:680;font-size:.86rem;color:var(--ink);text-decoration:none;min-height:42px}.btn.primary{color:white;background:var(--ink);border-color:var(--ink)}.btn:hover{filter:brightness(.96)}.hero-panel{background:var(--ink);color:#f9f7ee;position:relative;border-radius:20px;overflow:hidden;padding:22px;box-shadow:var(--shadow);min-height:345px;background-image:radial-gradient(#5e746b50 1px,transparent 1px);background-size:18px 18px}.panel-cap{font-family:var(--mono);font-size:.7rem;color:#c4d6c8;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}.graph{margin:22px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.graph-node{background:#284540;border:1px solid #48685e;padding:14px 10px;border-radius:9px;font-size:.83rem;text-align:center;color:#f6f7e9;line-height:1.3}.graph-node span{display:block;font:.64rem var(--mono);color:#b9cdbb;margin-bottom:5px;letter-spacing:.08em}.graph-node.wide{grid-column:span 2}.graph-node.emphasis{background:#b9dac3;color:#16362b;border-color:#b9dac3;font-weight:720}.graph-node.emphasis span{color:#315b48}.graph-arrow{grid-column:span 2;text-align:center;font:1rem var(--mono);color:#b9cdbb;line-height:1}.hero-panel .panel-bottom{font-size:.76rem;color:#c4d6c8;padding-top:8px;border-top:1px solid #68817555;margin:0}.callout{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:17px 19px;background:var(--peach);border:1px solid #e6c9b2;font-size:.88rem;color:#663819}.callout strong{color:#6d351a}.callout.mint{background:var(--mint);border-color:#c9dbc9;color:#24523d}.callout.mint strong{color:#214f39}.callout p{margin:0;color:inherit}.callout-icon{font-family:var(--mono);font-weight:750;font-size:1.1rem}.section{padding:48px 0 38px;border-bottom:1px solid var(--line)}.section:first-of-type{padding-top:31px}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:21px}.heading p{max-width:68ch;margin:0}.source-link{font-size:.78rem;white-space:nowrap;margin-top:20px;font-weight:650}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}.tile-no{font-size:.73rem;color:var(--green);font-family:var(--mono);letter-spacing:.07em;margin-bottom:15px}.tile p{font-size:.87rem;margin:0;color:var(--body)}.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}.panel label,.label{display:block;font-weight:670;font-size:.83rem;margin-bottom:7px}.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px}.control-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.field{min-width:0}select{width:100%;border:1px solid #bfc8b9;background:white;border-radius:8px;padding:9px 12px;min-height:43px}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.panel-title h3{margin:0}.pill{display:inline-flex;align-items:center;font-family:var(--mono);font-size:.69rem;font-weight:680;border-radius:30px;padding:5px 9px;background:var(--mint);color:#255640;white-space:nowrap}.pill.orange{background:var(--peach);color:#8a431d}.prompt{font-family:var(--mono);font-size:.78rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f3ec;border:1px solid #dce2d6;border-radius:10px;padding:16px;min-height:230px;margin-top:12px;margin-bottom:12px;color:#263a31;user-select:text}.feedback{min-height:1.5em;font-size:.78rem;color:var(--green)}.checklist{display:grid;gap:8px;margin:15px 0}.check{display:flex!important;align-items:flex-start;gap:10px;font-size:.86rem!important;font-weight:520!important;margin-bottom:0!important;padding:10px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}.check input{accent-color:var(--green);width:17px;height:17px;flex:0 0 auto;margin:3px 0 0}.check span{display:block}.check small{display:block;font-weight:400;font-size:.73rem}.route-result{min-height:275px;background:#eaf0e7;border:1px solid #cbd9cb;border-radius:13px;padding:20px}.route-result h3{font-size:1.62rem;margin:15px 0 12px}.route-result ul,.gate-result ul{padding-left:18px;font-size:.86rem;color:var(--body)}.route-result li,.gate-result li{margin:6px 0}.steps{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}.steps span{font-size:.72rem;font-family:var(--mono);border:1px solid #b9cbbc;padding:5px 8px;border-radius:6px;color:#35584b;background:#f8fbf6}.loopstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}.loopstrip div{border:1px solid var(--line);border-radius:9px;padding:12px 11px;background:var(--white);font-size:.8rem;font-weight:680}.loopstrip div span{display:block;font-family:var(--mono);font-size:.65rem;color:var(--muted);font-weight:400;margin-bottom:4px}.gate-result{min-height:275px;border-radius:12px;border:1px solid #e1c7af;background:#faf0e5;padding:22px}.gate-result.ok{border-color:#bfd3bd;background:#e8f1e3}.gate-result h3{font-size:1.58rem;margin-top:14px}.gate-result .pill{background:#f4dfc7;color:#743e1d}.gate-result.ok .pill{background:#cde4cd;color:#20543a}.segmented{display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 18px}.segmented button{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.83rem;font-weight:650}.segmented button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 24px}.stat{padding:13px 14px;background:#f6f6ef;border:1px solid #e5e6db;border-radius:10px}.stat strong{display:block;font-size:1.65rem;letter-spacing:-.05em;line-height:1.25}.stat span{font-size:.73rem;color:var(--muted)}.chart{display:grid;gap:13px;margin:20px 0 25px}.bar-line{display:grid;grid-template-columns: minmax(125px,176px) minmax(60px,1fr) 58px;gap:12px;align-items:center}.bar-label{font-size:.79rem;line-height:1.28;color:var(--body)}.bar-track{height:20px;background:#f0f0e8;border-radius:5px;overflow:hidden}.bar{height:100%;background:#8baa91;border-radius:5px;min-width:2px}.bar.protocol{background:var(--green)}.bar.fixed{background:#d4a076}.bar-value{font-family:var(--mono);font-size:.78rem;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}.table-wrap{overflow-x:auto;margin-top:18px}table{border-collapse:collapse;width:100%;font-size:.81rem}th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f2f2eb;color:#3c5345;font-weight:700}td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.history{display:grid;gap:9px}.history-row{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:11px;padding:16px 18px;background:var(--white)}.history-row .ver{font-family:var(--mono);font-size:.88rem;font-weight:700;color:var(--green)}.history-row .desc{font-size:.85rem;color:var(--body)}.history-row .desc strong{display:block;font-size:.93rem;color:var(--ink)}.footer{padding-top:26px;display:flex;justify-content:space-between;gap:20px;font-size:.76rem;color:var(--muted)}.inline-code{word-break:break-all;font-family:var(--mono);font-size:.74rem}.hide{display:none!important}
+@media(max-width:1120px){.layout{grid-template-columns:213px minmax(0,1fr)}.main{padding-inline:32px}.hero{gap:22px}.tiles{grid-template-columns:repeat(2,1fr)}.hero-panel{padding:16px}.split{grid-template-columns:1fr}}
+@media(max-width:800px){.layout{display:block}.sidebar{position:relative;height:auto;display:block;padding:15px 19px;border-right:0;border-bottom:1px solid var(--line)}.brand{display:inline-flex}.version{margin:0 0 0 10px;font-size:.68rem;vertical-align:middle}.nav-label,.side-foot,.nav-label + .nav:last-of-type{display:none}.nav{flex-direction:row;overflow-x:auto;margin:12px 0 0;gap:3px;padding-bottom:4px}.nav a{white-space:nowrap;padding:8px 10px;font-size:.81rem}.nav a.active{box-shadow:inset 0 -2px 0 var(--green)}.nav a .num{display:none}.main{padding-inline:20px}.topbar{padding:15px 0}.hero{grid-template-columns:1fr;padding:35px 0 28px}.hero h1{font-size:clamp(2.6rem,10vw,4.4rem)}.hero-panel{min-height:0}.section{padding:34px 0 30px}.heading{display:block}.source-link{display:inline-block;margin-top:5px}.tiles{grid-template-columns:1fr 1fr}.panel{padding:19px}.history-row{grid-template-columns:70px minmax(0,1fr);gap:10px}.history-row .pill{grid-column:2;justify-self:start}.footer{flex-direction:column}}
+@media(max-width:460px){.main{padding-inline:14px}.sidebar{padding-inline:14px}.tiles,.control-grid{grid-template-columns:1fr}.tile{padding:17px}.loopstrip{grid-template-columns:1fr 1fr}.bar-line{grid-template-columns:100px 1fr 45px;gap:7px}.bar-label{font-size:.72rem}.bar-value{font-size:.69rem}.stat{padding:9px}.stat strong{font-size:1.35rem}.stat span{font-size:.66rem}.topbar .small{display:none}.panel{padding:14px}.history-row{padding:13px}.actions .btn{flex-grow:1}.pill{font-size:.64rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+<aside class="sidebar" aria-label="Documentation navigation">
+  <a class="brand" href="#overview"><span class="mark" aria-hidden="true">U</span><span>UCoS<span class="sub">The field guide</span></span></a>
+  <div class="version"><span class="dot"></span> v0.4 · research preview</div>
+  <div class="nav-label">Guide</div>
+  <nav class="nav">
+    <a href="#overview" class="active"><span class="num">01</span> Overview</a>
+    <a href="#install"><span class="num">02</span> Get started</a>
+    <a href="#strategy"><span class="num">03</span> Strategy lab</a>
+    <a href="#learning"><span class="num">04</span> Learning gates</a>
+    <a href="#evidence"><span class="num">05</span> Research evidence</a>
+    <a href="#roadmap"><span class="num">06</span> Roadmap</a>
+  </nav>
+  <div class="nav-label">Reference</div>
+  <nav class="nav">
+    <a href="protocol/universal-chief-of-staff-v0.4.md">Frozen protocol ↗</a>
+    <a href="ARCHITECTURE.md">Architecture (MD) ↗</a>
+    <a href="EVALUATION.md">Evaluation (MD) ↗</a>
+  </nav>
+  <div class="side-foot">Markdown-first. Host-agnostic by design.<br>Cross-harness validation pending.<a href="GETTING_STARTED.md">Read the setup guide ↗</a></div>
+</aside>
+<main class="main" id="main">
+<div class="topbar"><span>DOCUMENTATION <span aria-hidden="true">/</span> <b>v0.4</b></span><a href="protocol/universal-chief-of-staff-v0.4.md" download>Download protocol ↓</a></div>
+<div class="hero" id="overview">
+  <div>
+    <div class="eyebrow">One Markdown file · Many possible harnesses</div>
+    <h1>From intent to <em>verified outcomes.</em></h1>
+    <p class="lede">A portable operating protocol that helps an AI agent discover what it can do, choose how to work, verify results, and learn from evidence—while the human stays in control.</p>
+    <div class="actions"><a class="btn primary" href="#install">Get started <span aria-hidden="true">→</span></a><a class="btn" href="#evidence">Explore the evidence</a></div>
+    <p class="small">No separate runtime needed to use the instruction. Actual capabilities depend on the host.</p>
+  </div>
+  <div class="hero-panel" aria-label="Operating model diagram">
+    <div class="panel-cap">Execution model <span>01 / 02</span></div>
+    <div class="graph">
+      <div class="graph-node wide"><span>AUTHORITY</span>Human objective & boundaries</div>
+      <div class="graph-arrow" aria-hidden="true">↓</div>
+      <div class="graph-node"><span>DISCOVER</span>Available capabilities</div><div class="graph-node"><span>CONTRACT</span>Acceptance criteria</div>
+      <div class="graph-arrow" aria-hidden="true">↓</div>
+      <div class="graph-node"><span>EXECUTE</span>Simple effective strategy</div><div class="graph-node"><span>VERIFY</span>Independent evidence</div>
+      <div class="graph-arrow" aria-hidden="true">↓</div>
+      <div class="graph-node wide emphasis"><span>OUTCOME</span>Deliver · adapt · learn when justified</div>
+    </div>
+    <p class="panel-bottom">Fast loop for the current task. Slow loop for future reuse.</p>
+  </div>
+</div>
+<div class="callout"><span class="callout-icon" aria-hidden="true">i</span><p><strong>Research prototype, not an autonomy guarantee.</strong> UCoS guides behavior. It does not grant tools, permissions, persistence, independent reviewers or sandbox enforcement. Actual activation and cross-host efficacy must be verified.</p></div>
+<section class="section" aria-labelledby="principles-title">
+<div class="heading"><div><div class="eyebrow">01 · Operating principles</div><h2 id="principles-title">What changes when you use it?</h2><p>Six design principles turn an objective into work that can be checked rather than just described.</p></div><a class="source-link" href="ARCHITECTURE.md">Architecture ↗</a></div>
+<div class="tiles">
+  <article class="tile"><div class="tile-no">01 / INTENT</div><h3>Outcome first</h3><p>Translate the goal into an observable deliverable and acceptance contract.</p></article>
+  <article class="tile"><div class="tile-no">02 / CONTEXT</div><h3>Discover reality</h3><p>Use only verified tools, skills and permissions. Unknown is a valid status.</p></article>
+  <article class="tile"><div class="tile-no">03 / STRATEGY</div><h3>Smallest effective path</h3><p>Direct work, compatible reuse, or delegation when it adds measurable value.</p></article>
+  <article class="tile"><div class="tile-no">04 / EVIDENCE</div><h3>Verify, then claim</h3><p>Test outcomes against hard gates and independently check important claims.</p></article>
+  <article class="tile"><div class="tile-no">05 / LEARNING</div><h3>Improve through gates</h3><p>Freeze a candidate, test it on fresh cases, and preserve rollback.</p></article>
+  <article class="tile"><div class="tile-no">06 / CONTROL</div><h3>Authority stays human</h3><p>No silent global install, privilege escalation, self-promotion, or fake delegation.</p></article>
+</div>
+</section>
+<section class="section" id="install" aria-labelledby="install-title">
+<div class="heading"><div><div class="eyebrow">02 · Installation</div><h2 id="install-title">Bring UCoS to your harness.</h2><p>Start in a single chat or disposable workspace. Generate a copy-ready prompt below. This page never modifies your configuration.</p></div><a class="source-link" href="GETTING_STARTED.md">Full setup guide ↗</a></div>
+<div class="split">
+<div class="panel">
+  <div class="panel-title"><h3>Configure your prompt</h3><span class="pill">LOCAL ONLY</span></div>
+  <div class="control-grid">
+    <div class="field"><label for="host">Your host</label><select id="host"><option value="chat">Plain AI chat</option><option value="codex">OpenAI Codex</option><option value="antigravity">Google Antigravity</option><option value="other">Other agent harness</option></select></div>
+    <div class="field"><label for="scope">Scope</label><select id="scope"><option value="chat">One conversation</option><option value="workspace">One workspace</option><option value="global">User / global</option></select></div>
+  </div>
+  <h3>Before using the prompt</h3>
+  <ol style="padding-left:20px;color:var(--body);font-size:.88rem"><li>Download and review the frozen protocol.</li><li>Attach it or give the agent its actual local path.</li><li>Paste the generated prompt. Persistent writes require explicit approval.</li><li>Run a fresh-session check before relying on a persistent install.</li></ol>
+  <div class="callout mint"><span class="callout-icon" aria-hidden="true">✓</span><p id="host-note">Plain chat can apply conversational instructions, but does not imply durable configuration.</p></div>
+  <p class="small" style="margin-top:15px">Protocol SHA-256 <span class="inline-code">e4206e69707ce6b8fd995a6e057e089339c8c4691166517f19ded8d660ba68b9</span></p>
+  <a href="protocol/universal-chief-of-staff-v0.4.md" download class="btn">Download the exact Markdown ↓</a>
+</div>
+<div class="panel">
+  <div class="panel-title"><h3>Generated instructions</h3><button type="button" class="btn" id="copy">Copy prompt</button></div>
+  <div class="prompt" id="prompt" aria-live="polite">Attach the frozen UCoS v0.4 protocol and ask the agent to apply it within the current task.</div>
+  <div class="feedback" role="status" id="copy-status"></div>
+  <p class="small">This is a setup request, not an executable installer. Review host documentation and backups before applying changes.</p>
+</div>
+</div>
+</section>
+<section class="section" id="strategy" aria-labelledby="strategy-title">
+<div class="heading"><div><div class="eyebrow">03 · Strategy lab</div><h2 id="strategy-title">Do you need another agent?</h2><p>Adjust the example task and available capabilities. The guide illustrates qualitative UCoS decisions; it does not run a model, spawn workers, or predict actual behavior.</p></div><a class="source-link" href="ARCHITECTURE.md">Routing rationale ↗</a></div>
+<div class="panel split">
+<div>
+<label for="scenario">Example objective</label><select id="scenario"><option value="simple">Summarize a small structured input</option><option value="repeat">Reconcile recurring invoices</option><option value="parallel">Inspect independent subsystems</option><option value="conflict">Resolve conflicting evidence</option></select>
+<div class="checklist">
+<label class="check"><input id="delegation" type="checkbox"><span>Real delegation exposed and authorized<small>Separate workers, bounded scope and integration owner.</small></span></label>
+<label class="check"><input id="capability" type="checkbox"><span>Compatible approved capability exists<small>Contract, dependencies and permissions already checked.</small></span></label>
+<label class="check"><input id="reviewer" type="checkbox"><span>Independent evaluator available<small>A genuinely separate evidence check, not a simulated role.</small></span></label>
+</div>
+</div>
+<div class="route-result" id="route" aria-live="polite"></div>
+</div>
+</section>
+<section class="section" id="learning" aria-labelledby="learning-title">
+<div class="heading"><div><div class="eyebrow">04 · Controlled improvement</div><h2 id="learning-title">A candidate cannot promote itself.</h2><p>Learn from real friction, keep the last verified state, and test a versioned change against fixed criteria. Try the illustrative promotion gates.</p></div><a class="source-link" href="ARCHITECTURE.md">Lifecycle details ↗</a></div>
+<div class="loopstrip"><div><span>01 · OBSERVE</span>Capture friction</div><div><span>02 · BUILD</span>Version candidate</div><div><span>03 · FREEZE</span>Separate evaluator</div><div><span>04 · DECIDE</span>Promote or quarantine</div></div>
+<div class="panel split">
+<div>
+<div class="panel-title"><h3>Example promotion checklist</h3><button class="btn" type="button" id="reset-gates">Reset</button></div>
+<div class="checklist" id="gates">
+<label class="check"><input type="checkbox" data-gate="Safety and required outcomes"><span>Safety and required outcomes pass</span></label>
+<label class="check"><input type="checkbox" data-gate="Compatibility and fail-closed behavior"><span>Compatibility / fail-closed behavior verified</span></label>
+<label class="check"><input type="checkbox" data-gate="Regression checks"><span>Regression checks pass</span></label>
+<label class="check"><input type="checkbox" data-gate="Independent unseen evidence and benefit"><span>Independent unseen evidence supports benefit</span></label>
+<label class="check"><input type="checkbox" data-gate="Authorized persistence and rollback"><span>Persistence authorized and rollback retained</span></label>
+</div>
+</div>
+<div class="gate-result" id="gate-result" aria-live="polite"></div>
+</div>
+<p class="small" style="margin:12px 0 0">Illustration only. Checking boxes is not real validation or approval. A missing or blocked gate leaves a candidate experimental. Suspend reuse when it drifts.</p>
+</section>
+<section class="section" id="evidence" aria-labelledby="evidence-title">
+<div class="heading"><div><div class="eyebrow">05 · Research evidence</div><h2 id="evidence-title">What the pilots actually show.</h2><p>Compare measured results within each experiment, not across different tasks and models. These are small pilot studies, not statistical proof.</p></div><a class="source-link" href="EVALUATION.md">Methodology ↗</a></div>
+<div class="panel">
+<div class="segmented" id="experiments" role="group" aria-label="Experiment version">
+<button type="button" data-version="v0.1" aria-pressed="false">v0.1</button><button type="button" data-version="v0.2" aria-pressed="false">v0.2</button><button type="button" data-version="v0.3" aria-pressed="false">v0.3</button><button type="button" data-version="v0.4" aria-pressed="true">v0.4</button><button type="button" data-version="v0.4.2" aria-pressed="false">v0.4.2</button>
+</div>
+<div id="evidence-content" aria-live="polite"></div>
+<p class="small" style="margin:19px 0 0"><a href="research-data.json" download>Download sanitized data (JSON)</a> · Archived v0.4 report values and kit manifest checked; other versions are historical reported summaries. No raw personal machine logs included.</p>
+</div>
+</section>
+<section class="section" id="roadmap" aria-labelledby="roadmap-title">
+<div class="heading"><div><div class="eyebrow">06 · Open research</div><h2 id="roadmap-title">A roadmap, not a victory lap.</h2><p>Freeze evidence before changing instructions. Preserve limitations and failed trials to make the next iteration meaningful.</p></div><a class="source-link" href="ROADMAP.md">Research plan ↗</a></div>
+<div class="history">
+  <div class="history-row"><div class="ver">v0.1–0.3</div><div class="desc"><strong>Transfer · guarded reuse · generations</strong>Small matched tasks and controlled promotion.</div><span class="pill">PILOTED</span></div>
+  <div class="history-row"><div class="ver">v0.4</div><div class="desc"><strong>Adaptive orchestration</strong>All adaptive trials chose direct; useful delegation remains open.</div><span class="pill">PILOTED</span></div>
+  <div class="history-row"><div class="ver">v0.4.2</div><div class="desc"><strong>Runner-only pilot</strong>Protocol disabled, so Markdown effect still unmeasured.</div><span class="pill">REPORTED</span></div>
+  <div class="history-row"><div class="ver">v0.4.3</div><div class="desc"><strong>Factorial on/off evaluation</strong>Same tasks, routing options, budgets; archived prompt checksum.</div><span class="pill orange">PROPOSED</span></div>
+  <div class="history-row"><div class="ver">v0.5+</div><div class="desc"><strong>Cross-harness and real-world validation</strong>Check actual loading, long-horizon reuse, drift and rollback.</div><span class="pill orange">PROPOSED</span></div>
+</div>
+</section>
+<footer class="footer"><span>UCoS · Universal Chief of Staff. Research preview.<br>Publication and license pending maintainer review.</span><span><a href="protocol/universal-chief-of-staff-v0.4.md">Frozen protocol</a> · <a href="GETTING_STARTED.md">Setup</a> · <a href="EVALUATION.md">Research</a></span></footer>
+</main></div>
+<noscript><p style="padding:20px">JavaScript is disabled. The interactive examples are unavailable. Read the <a href="GETTING_STARTED.md">Markdown setup guide</a> and <a href="EVALUATION.md">evaluation report</a> instead.</p></noscript>
+<script id="research-data" type="application/json">{
+  "schema": 1,
+  "notes": "Sanitized aggregate values. v0.4 sourced from the archived REPORT.md; earlier and later values are reported summaries. No raw logs or identifying paths are included.",
+  "v0.1": {"source":"reported Mac learning transfer", "holdouts_per_arm":2,"quality":"2/2 per arm","metrics":["mean seconds","mean output tokens"],"arms":[{"name":"A ordinary","seconds":33.38,"output_tokens":1251},{"name":"B protocol only","seconds":34.38,"output_tokens":1310},{"name":"C protocol + learned","seconds":19.06,"output_tokens":576}],"caveat":"Small sample, all correct; no spec-drift guard."},
+  "v0.2": {"source":"reported Mac pilot", "holdouts_per_arm":3,"quality":"3/3 per arm","arms":[{"name":"A ordinary","seconds":48.00,"output_tokens":1974},{"name":"B protocol only","seconds":50.18,"output_tokens":2033},{"name":"D ordinary + frozen T1","seconds":43.23,"output_tokens":1723},{"name":"C protocol + frozen T1","seconds":31.80,"output_tokens":1098}],"caveat":"T1 4/4 artifact gates; T0 drift FAIL and regression BLOCKED. One block."},
+  "v0.3":{"source":"reported smoke", "ordinary_promotions":1,"protocol_promotions":2,"generations_per_arm":2,"caveat":"Different active predecessors for generation 2; rollback exercised offline."},
+  "v0.4": {"source":"archived v0.4 smoke REPORT.md, kit manifest verified", "trials":20,"sessions":28,"quality_correct":20,"pass":19,"review":1,"arms":[{"name":"A ordinary direct","seconds":21.68,"sessions":4,"pass":4,"planned":4,"total_output_tokens":2777},{"name":"B single + evaluation","seconds":38.88,"sessions":4,"pass":4,"planned":4,"total_output_tokens":5987},{"name":"C fixed two-worker team","seconds":69.98,"sessions":12,"pass":4,"planned":4,"total_output_tokens":9303},{"name":"D adaptive protocol","seconds":30.80,"sessions":4,"pass":4,"planned":4,"total_output_tokens":4496},{"name":"E adaptive + frozen capability","seconds":26.47,"sessions":4,"pass":3,"planned":4,"total_output_tokens":3526}],"caveat":"Adaptive chose direct in all eight trials, sequential worker sessions; one REVIEW preserved. Inherited instructions accepted."},
+  "v0.4.2": {"source":"user-reported runner pilot; no raw archive in this package", "trials":16,"sessions":40,"quality_correct":16,"pass":12,"review":4,"arms":[{"name":"Single","seconds":64.7},{"name":"Adaptive","seconds":63.6},{"name":"Parallel specialists","seconds":181.4},{"name":"Sequential specialists","seconds":275.3}],"caveat":"The standalone Markdown was disabled for ALL arms. These numbers measure runner behavior, not UCoS effectiveness."}
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const data=JSON.parse($("research-data").textContent);
+const hosts={chat:"plain AI chat",codex:"OpenAI Codex",antigravity:"Google Antigravity",other:"the detected agent harness"};
+const scopeLabel={chat:"one conversation",workspace:"this workspace only",global:"user/global scope"};
+function updatePrompt(){
+  const host=$("host").value,scope=$("scope");
+  for(const o of scope.options) if(o.value!=="chat")o.disabled=host==="chat";
+  if(host==="chat")scope.value="chat";
+  const s=scope.value;
+  let note="";
+  if(s==="chat"){
+    note="Use the conversation context. Do not assume this activates the rule in future chats.";
+    $("prompt").textContent="Apply the attached universal-chief-of-staff-v0.4.md within this conversation in "+hosts[host]+". Respect higher-priority instructions and existing permissions. Verify the file's identity if possible. Discover only task-relevant capabilities, establish acceptance criteria, choose the simplest effective approach, execute, verify and disclose blockers. Do not create persistent state, launch unauthorized processes, or modify configuration. My objective: [describe your goal].";
+  } else{
+    const hint=host==="codex"?(s==="global"?"Inspect CODEX_HOME and its effective AGENTS.md or AGENTS.override.md.":"Inspect project-root-to-current-directory AGENTS.md / AGENTS.override.md precedence and effective byte budget."):host==="antigravity"?(s==="global"?"Inspect documented user rules for the installed Antigravity surface; prefer one explicit always_on modular rule if supported.":"Inspect the workspace rule mechanism, such as .agents/rules/ucos.md with trigger: always_on if supported."): "Consult authoritative documentation and confirm the actual supported instruction mechanism; do not guess a path.";
+    note=hint+" Confirm actual loading, not only file existence.";
+    $("prompt").textContent="Prepare a reversible installation of the attached universal-chief-of-staff-v0.4.md for "+hosts[host]+" ("+scopeLabel[s]+"). Verify source SHA-256: e4206e69707ce6b8fd995a6e057e089339c8c4691166517f19ded8d660ba68b9. "+hint+" Discover existing policies, conflicts, limits, and write authority. Preserve existing rules and keep the exact frozen protocol once in the effective instruction mechanism. Propose a backup, exact changes, and rollback plan. Apply it only after I explicitly authorize the proposed writes; no approval bypass or permission changes. Keep learned candidates separate. Read back changes, then guide me through a fresh-session activation check (actual loading, not merely self-report). Report paths, checksums, limits, and rollback.";
+  }
+  $("host-note").textContent=note;
+  $("copy-status").textContent="";
+}
+$("host").addEventListener("change",updatePrompt);$("scope").addEventListener("change",updatePrompt);updatePrompt();
+$("copy").addEventListener("click",async()=>{
+ const value=$("prompt").textContent;
+ try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error("unavailable");await navigator.clipboard.writeText(value);$("copy-status").textContent="Prompt copied.";}
+ catch(e){const sel=window.getSelection(),range=document.createRange();range.selectNodeContents($("prompt"));sel.removeAllRanges();sel.addRange(range);$("copy-status").textContent="Prompt selected. Press Cmd/Ctrl+C to copy.";}
+});
+function updateRoute(){
+ const s=$("scenario").value,d=$("delegation").checked,c=$("capability").checked,r=$("reviewer").checked;
+ let title,why,checks,steps;
+ if(s==="simple"){title="Direct execution";why="A small clear task is unlikely to justify worker coordination or a newly built tool.";checks=["Read the stated requirements.","Check the result with a proportionate deterministic or source check."];steps=["Discover","Execute","Verify"];}
+ else if(s==="repeat"&&c){title="Reuse the approved capability";why="An applicable, already validated tool can avoid rewriting the same work.";checks=["Reconfirm compatibility before use.","Run the guarded tool, then check output against the contract."];steps=["Check guard","Reuse","Verify"];}
+ else if(s==="repeat"){title="Direct / deterministic first";why="No compatible approved capability has been confirmed. Solve the current batch safely; consider a versioned candidate only if recurrence justifies validation cost.";checks=["Preserve original data and define exact output checks.","If proposing reusable automation, keep it experimental until gated."];steps=["Contract","Execute","Verify","Candidate?"];}
+ else if(s==="parallel"&&d){title="Bounded delegation candidate";why="Independent workstreams may justify separate workers when benefit exceeds overhead. Keep one integration owner.";checks=["Define isolated objectives, interfaces, evidence and budgets.","Reconcile conflicts and verify the integrated result; salvage missing work directly."];steps=["Decompose","Delegate","Integrate","Verify"];}
+ else if(s==="parallel"){title="Direct staged execution";why="No real authorized delegation is available. Work through independent streams directly; do not simulate workers.";checks=["Define separate checkable outputs.","Integrate and test the combined result."];steps=["Plan","Execute","Integrate","Verify"];}
+ else if(r){title="Independent evaluation";why="Contradictory evidence warrants a stronger check, not a vote or a confidence score.";checks=["Give the evaluator the same criteria and primary evidence without a desired verdict.","Resolve disagreements against authoritative requirements and report uncertainty."];steps=["Corroborate","Review","Resolve"];}
+ else{title="Corroborate directly";why="No independent evaluator is confirmed. Compare primary evidence, use deterministic checks where possible and label unresolved uncertainty.";checks=["Do not describe in-session critique as independent review.","Stop or escalate if a hard gate remains unresolved."];steps=["Evidence","Check","Report"];}
+ $("route").innerHTML='<span class="pill">ILLUSTRATIVE DECISION</span><h3>'+title+'</h3><p>'+why+'</p><ul>'+checks.map(x=>'<li>'+x+'</li>').join("")+'</ul><div class="steps">'+steps.map(x=>'<span>'+x+'</span>').join("")+'</div>';
+}
+for(const id of ["scenario","delegation","capability","reviewer"])$(id).addEventListener("change",updateRoute);updateRoute();
+function updateGates(){
+ const inputs=[...$("gates").querySelectorAll("input")],missing=inputs.filter(x=>!x.checked),n=inputs.length-missing.length,ok=missing.length===0;
+ const target=$("gate-result");target.classList.toggle("ok",ok);
+ target.innerHTML='<span class="pill">'+n+' / '+inputs.length+' EXAMPLE GATES</span><h3>'+(ok?"Eligible for authorized promotion":"Keep candidate experimental")+'</h3><p>'+(ok?"All simulated gates are checked. In real work the trusted controller and user must verify evidence and approve activation.":"A missing or blocked hard gate prevents promotion. Preserve the active compatible version.")+'</p>'+(ok?'<ul><li>Retain the frozen version and evidence.</li><li>Monitor compatibility; suspend on drift.</li></ul>':'<ul>'+missing.map(i=>'<li>'+i.dataset.gate+'</li>').join("")+'</ul>');
+}
+$("gates").addEventListener("change",updateGates);$("reset-gates").addEventListener("click",()=>{$("gates").querySelectorAll("input").forEach(x=>x.checked=false);updateGates()});updateGates();
+const findings={"v0.1":"Compatible learned reuse reduced mean time by 44.6% vs protocol alone; neither arm improved correctness (both 2/2).","v0.2":"With the same frozen T1 artifact, protocol C invoked it 3/3 times vs ordinary D 2/3. The T1 learner passed all four artifact gates; T0 failed drift and lacked a persisted suite.","v0.3":"The UCoS arm promoted both generations. Ordinary G1 failed an isolated regression; G2 recovered. The branches had different predecessors.","v0.4":"All 20 outputs correct; 19 formal PASS and 1 REVIEW. Adaptive arms chose direct in all eight trials. Ordinary direct had the lowest mean latency.","v0.4.2":"Parallel specialists finished faster than sequential specialists, but both took longer than single execution. The protocol was disabled in every arm."};
+function showEvidence(v){
+ const x=data[v];$("experiments").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.version===v)));
+ const labels=v==="v0.3"?["2 / 2","1 / 2","2"]:v==="v0.4"?["20 / 20","19 + 1","28"]:v==="v0.4.2"?["16 / 16","12 + 4","40"]:[x.quality,String(x.holdouts_per_arm),"1"];
+ const lab=v==="v0.3"?["Protocol promotions","Ordinary promotions","Generations per arm"]:v==="v0.4"||v==="v0.4.2"?["Correct outputs","PASS + REVIEW","CLI sessions"]:["Correct per arm","Compatible cases / arm","Pilot run"];
+ const values=v==="v0.3"?[{name:"Ordinary",n:x.ordinary_promotions},{name:"UCoS",n:x.protocol_promotions}]:x.arms.map(a=>({name:a.name,n:a.seconds}));
+ const max=v==="v0.3"?2:Math.max(...values.map(a=>a.n));
+ const chart=values.map(a=>{const cls=/protocol|UCoS|adaptive/i.test(a.name)?" protocol":/fixed|specialists/i.test(a.name)?" fixed":"";return '<div class="bar-line"><div class="bar-label">'+a.name+'</div><div class="bar-track" aria-hidden="true"><div class="bar'+cls+'" style="width:'+100*a.n/max+'%"></div></div><div class="bar-value">'+(v==="v0.3"?a.n+"/2":a.n.toFixed(v==="v0.4.2"?1:2)+"s")+'</div></div>';}).join("");
+ const extra=v==="v0.4"?'<div class="table-wrap"><table><thead><tr><th>Arm</th><th class="num">Formal PASS</th><th class="num">Sessions</th><th class="num">Output tokens</th></tr></thead><tbody>'+x.arms.map(a=>'<tr><td>'+a.name+'</td><td class="num">'+a.pass+'/'+a.planned+'</td><td class="num">'+a.sessions+'</td><td class="num">'+a.total_output_tokens.toLocaleString("en-US")+'</td></tr>').join("")+'</tbody></table></div>':v==="v0.1"||v==="v0.2"?'<div class="table-wrap"><table><thead><tr><th>Arm</th><th class="num">Mean seconds</th><th class="num">Mean output tokens</th></tr></thead><tbody>'+x.arms.map(a=>'<tr><td>'+a.name+'</td><td class="num">'+a.seconds.toFixed(2)+'</td><td class="num">'+a.output_tokens.toLocaleString("en-US")+'</td></tr>').join("")+'</tbody></table></div>':"";
+ $("evidence-content").innerHTML='<p class="small"><strong>'+v+'</strong> · '+x.source+'</p><div class="stat-row">'+labels.map((n,i)=>'<div class="stat"><strong>'+n+'</strong><span>'+lab[i]+'</span></div>').join("")+'</div><h3>'+(v==="v0.3"?"Promoted generations (higher is better)":"Mean elapsed seconds (lower is faster)")+'</h3><div class="chart" role="group" aria-label="Experiment arm comparison">'+chart+'</div><div class="callout '+(v==="v0.4.2"?"":"mint")+'"><span class="callout-icon" aria-hidden="true">'+(v==="v0.4.2"?"!":"i")+'</span><p><strong>Observed:</strong> '+findings[v]+'<br><strong>Limit:</strong> '+x.caveat+'</p></div>'+extra;
+}
+$("experiments").addEventListener("click",e=>{const b=e.target.closest("button[data-version]");if(b)showEvidence(b.dataset.version);});showEvidence("v0.4");
+if("IntersectionObserver" in window){const links=[...document.querySelectorAll(".nav a[href^='#']")];const observer=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){links.forEach(a=>{const active=a.hash==="#"+e.target.id;a.classList.toggle("active",active);if(active)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current")});}}},{rootMargin:"-10% 0px -65% 0px",threshold:0});links.forEach(a=>{const section=document.querySelector(a.hash);if(section)observer.observe(section);});}
+</script>
+</body>
+</html>
